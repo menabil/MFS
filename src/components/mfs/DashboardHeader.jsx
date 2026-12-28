@@ -6,8 +6,8 @@ export const DashboardHeader = ({ balance, onHome, onLogout }) => {
   const [hidden, setHidden] = useState(true);
   const formattedBalance = new Intl.NumberFormat("en-BD", { maximumFractionDigits: 2 }).format(balance);
   return (
-    <div className="sticky top-0 z-[2] border-b-[1.5px] border-ink/15 bg-white p-5 shadow-[0_2px_10px_rgba(0,0,0,0.06)] sm:p-6">
-      <div className="mt-5 flex flex-nowrap items-center justify-between gap-3 text-black">
+    <div className="sticky top-0 z-[2] border-b-[1.5px] border-ink/15 bg-white px-5 pb-5 pt-3 shadow-[0_2px_10px_rgba(0,0,0,0.06)] sm:p-6">
+      <div className="mt-0 flex flex-nowrap items-center justify-between gap-3 text-black sm:mt-5">
         <div className="flex min-w-0 items-center">
           <button
             type="button"

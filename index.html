@@ -11,48 +11,56 @@
       href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap"
       rel="stylesheet"
     />
-    <!-- Google fonts -->
-    <link rel="stylesheet" href="src/all.min.css" />
+    <!-- Tailwind CSS -->
     <link rel="stylesheet" href="src/output.css" />
   </head>
 
-  <body class="font-desi">
+  <body class="bg-backdrop font-desi">
     <!-- Home Page Start -->
-    <div class="text-center mt-10" id="homE">
+    <div class="text-center sm:mt-10" id="homE">
       <!-- Phone Start -->
-      <div class="mockup-phone">
-        <div class="mockup-phone-camera"></div>
+      <div
+        class="w-full sm:inline-grid sm:aspect-[462/978] sm:max-w-[462px] sm:justify-items-center sm:overflow-hidden sm:rounded-[65px] sm:border-[5px] sm:border-[#6b6b6b] sm:bg-black sm:p-[6px] sm:supports-[corner-shape:superellipse(1.45)]:rounded-[90px] sm:supports-[corner-shape:superellipse(1.45)]:[corner-shape:superellipse(1.45)]"
+      >
         <div
-          class="mockup-phone-display text-white grid place-content-center bg-[#F4F5F7]"
+          class="z-[1] col-start-1 row-start-1 mt-[3%] hidden h-[3.7%] w-[28%] rounded-[17px] bg-black sm:block"
+        ></div>
+        <div
+          class="col-start-1 row-start-1 flex min-h-dvh w-full flex-col items-center justify-center overflow-hidden bg-surface px-4 py-6 text-white sm:grid sm:h-full sm:min-h-0 sm:place-content-center sm:rounded-[54px] sm:p-0 sm:supports-[corner-shape:superellipse(1.87)]:rounded-[101px] sm:supports-[corner-shape:superellipse(1.87)]:[corner-shape:superellipse(1.87)]"
         >
           <!-- Logo -->
-          <div class="pic m-auto">
-            <img src="images/Logo.png" alt="" />
+          <div class="pic">
+            <img src="images/Logo.png" alt="Payooo Logo" />
           </div>
           <!-- Logo -->
           <!-- Form Start -->
-          <div class="bg-white w-[400px] rounded-3xl p-5">
-            <label class="label text-[#080808] w-[340px] py-2 font-semibold"
+          <div class="w-full max-w-[400px] rounded-3xl bg-white p-5 sm:w-[400px]">
+            <label
+              class="inline-block w-full max-w-[340px] py-2 text-left font-semibold text-ink"
+              for="phnNum"
               >Mobile Number</label
             >
             <input
               type="email"
-              class="input outline-0 bg-[#F4F5F7] text-[#080808] px-5 rounded-4xl py-6 w-[350px]"
+              class="h-[50px] w-full max-w-[350px] rounded-4xl bg-surface px-5 text-left text-sm text-ink outline-none placeholder:text-ink/50"
               id="phnNum"
               placeholder="Enter your number "
             />
-            <label class="label text-[#080808] w-[340px] py-2 font-semibold"
+            <label
+              class="inline-block w-full max-w-[340px] py-2 text-left font-semibold text-ink"
+              for="pasSw"
               >4 Digit Pin</label
             >
             <input
               type="password"
-              class="input outline-0 bg-[#F4F5F7] text-[#080808] px-5 rounded-4xl py-6 w-[350px]"
+              class="h-[50px] w-full max-w-[350px] rounded-4xl bg-surface px-5 text-left text-sm text-ink outline-none placeholder:text-ink/50"
               id="pasSw"
               placeholder="Enter 4 Digit Pin"
             />
 
             <button
-              class="btn shadow-none border-0 mt-7 text-xl bg-[#0874F2] text-[#ffffff] rounded-4xl w-[350px] py-7"
+              type="button"
+              class="mt-7 inline-flex h-14 w-full max-w-[350px] cursor-pointer items-center justify-center rounded-4xl bg-brand px-4 text-xl font-semibold text-white transition-colors duration-200 hover:bg-brand/90 active:translate-y-px"
               id="logIn"
             >
               Login
@@ -66,65 +74,117 @@
     <!-- Home Page End -->
 
     <!-- First Page Start -->
-    <div class="text-center mt-10" id="secPage" hidden>
+    <div class="text-center sm:mt-10" id="secPage" hidden>
       <!-- Phone Start -->
-      <div class="mockup-phone">
-        <div class="mockup-phone-camera"></div>
+      <div
+        class="w-full sm:inline-grid sm:aspect-[462/978] sm:max-w-[462px] sm:justify-items-center sm:overflow-hidden sm:rounded-[65px] sm:border-[5px] sm:border-[#6b6b6b] sm:bg-black sm:p-[6px] sm:supports-[corner-shape:superellipse(1.45)]:rounded-[90px] sm:supports-[corner-shape:superellipse(1.45)]:[corner-shape:superellipse(1.45)]"
+      >
         <div
-          class="mockup-phone-display text-white place-content-start bg-[#f4f5f7]"
+          class="z-[1] col-start-1 row-start-1 mt-[3%] hidden h-[3.7%] w-[28%] rounded-[17px] bg-black sm:block"
+        ></div>
+        <div
+          class="col-start-1 row-start-1 min-h-dvh w-full overflow-hidden bg-surface text-white sm:h-full sm:min-h-0 sm:rounded-[54px] sm:supports-[corner-shape:superellipse(1.87)]:rounded-[101px] sm:supports-[corner-shape:superellipse(1.87)]:[corner-shape:superellipse(1.87)]"
         >
-          <div class="bg-white p-6 border-b-2 border-[#080808]/10">
+          <div class="border-b-2 border-ink/10 bg-white p-5 sm:p-6">
             <!-- Time and Battery -->
-            <div class="flex justify-between items-center">
+            <div class="flex items-center justify-between">
               <div class="text-black">9:14</div>
-              <div class="flex gap-2">
-                <div class="text-black font-semibold text-[16px]">
-                  <i class="fa-solid fa-signal"></i>
+              <div class="flex gap-2 text-black">
+                <div class="flex items-center" aria-label="Signal">
+                  <svg
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    class="size-4"
+                  >
+                    <rect x="1" y="10" width="2.5" height="5" rx="1"></rect>
+                    <rect x="5" y="7.5" width="2.5" height="7.5" rx="1"></rect>
+                    <rect x="9" y="5" width="2.5" height="10" rx="1"></rect>
+                    <rect x="13" y="2" width="2.5" height="13" rx="1"></rect>
+                  </svg>
                 </div>
-                <div class="text-black font-semibold text-[16px]">
-                  <i class="fa-solid fa-wifi"></i>
+                <div class="flex items-center" aria-label="Wifi">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    class="size-4"
+                  >
+                    <path d="M12 20h.01"></path>
+                    <path d="M2 8.82a15 15 0 0 1 20 0"></path>
+                    <path d="M5 12.859a10 10 0 0 1 14 0"></path>
+                    <path d="M8.5 16.429a5 5 0 0 1 7 0"></path>
+                  </svg>
                 </div>
-                <div class="text-black font-light text-[16px]">
-                  <i class="fa-solid fa-battery-three-quarters"></i>
+                <div class="flex items-center" aria-label="Battery">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    class="size-4"
+                  >
+                    <rect width="16" height="10" x="2" y="7" rx="2" ry="2"></rect>
+                    <line x1="22" x2="22" y1="11" y2="13"></line>
+                    <line x1="6" x2="6" y1="11" y2="13"></line>
+                    <line x1="10" x2="10" y1="11" y2="13"></line>
+                    <line x1="14" x2="14" y1="11" y2="13"></line>
+                  </svg>
                 </div>
               </div>
             </div>
             <!-- Time and Battery -->
             <!-- 1st part -->
-            <div class="flex justify-between mt-5 text-black">
+            <div class="mt-5 flex flex-wrap items-start justify-between gap-3 text-black">
               <div class="flex">
                 <img src="images/Group.png" alt="" />
                 <div class="pl-2">
-                  <h3 class="text-start font-bold text-[18px]">
+                  <h3 class="text-start text-[18px] font-bold">
                     $<span id="totalAmount">45000</span>
                   </h3>
-                  <p class="text-[#080808]/50">Available Balance</p>
+                  <p class="text-ink/50">Available Balance</p>
                 </div>
               </div>
 
-              <div class="">
+              <div>
                 <button
+                  type="button"
                   id="ouT"
-                  class="border-2 px-4 py-2 cursor-pointer rounded-2xl border-[#080808]/10 text-[#080808]/50 text-[14px]"
+                  class="cursor-pointer rounded-2xl border-2 border-ink/10 px-4 py-2 text-[14px] text-ink/50"
                 >
-                  Log Out &nbsp;
-                  <i
-                    class="fa-solid fa-arrow-right-from-bracket text-[#666768]"
-                  ></i>
+                  Log Out&nbsp;<svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    class="inline size-3.5 align-[-2px] text-[#666768]"
+                  >
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" x2="9" y1="12" y2="12"></line>
+                  </svg>
                 </button>
               </div>
             </div>
           </div>
           <!-- 1st part -->
-          <div class="bg-white rounded-bl-2xl rounded-br-2xl p-6">
+          <div class="rounded-bl-2xl rounded-br-2xl bg-white p-4 sm:p-6">
             <!-- 2nd part -->
             <div class="pb-6" id="welPart">
-              <h1 class="font-bold text-[24px] text-start text-black pb-3">
+              <h1 class="pb-3 text-start text-xl font-bold text-black sm:text-[24px]">
                 🔥 Welcome to Payooo!
               </h1>
-              <p
-                class="text-[#080808]/50 text-start text-[16px] leading-[26px]"
-              >
+              <p class="text-start text-[16px] leading-[26px] text-ink/50">
                 Enjoy easy and convenient financial services with us. <br />
                 Cashout charge is low and
               </p>
@@ -134,44 +194,44 @@
             <div class="flex justify-between">
               <div
                 id="addBtn"
-                class="w-[31%] border px-6 py-5 rounded-2xl border-[#080808]/10 text-[#080808]/70 text-[14px] cursor-pointer"
+                class="w-[31%] cursor-pointer rounded-2xl border border-ink/10 px-1.5 py-4 text-[13px] text-ink/70 transition-colors duration-200 hover:bg-brand-soft data-[active]:border-brand data-[active]:bg-brand-soft data-[active]:text-brand sm:px-6 sm:py-5 sm:text-[14px]"
               >
                 <img src="images/wallet 1.png" alt="" class="mx-auto pb-2" />
                 <p>Add Money</p>
               </div>
               <div
                 id="cashOutPage"
-                class="w-[31%] border px-6 py-5 rounded-2xl border-[#080808]/10 text-[#080808]/70 text-[14px] cursor-pointer"
+                class="w-[31%] cursor-pointer rounded-2xl border border-ink/10 px-1.5 py-4 text-[13px] text-ink/70 transition-colors duration-200 hover:bg-brand-soft data-[active]:border-brand data-[active]:bg-brand-soft data-[active]:text-brand sm:px-6 sm:py-5 sm:text-[14px]"
               >
                 <img src="images/send 1.png" alt="" class="mx-auto pb-2" />
                 <p>Cashout</p>
               </div>
               <div
                 id="traMoneyPage"
-                class="w-[31%] border px-1 py-5 rounded-2xl border-[#080808]/10 text-[#080808]/70 text-[14px] cursor-pointer"
+                class="w-[31%] cursor-pointer rounded-2xl border border-ink/10 px-1 py-4 text-[13px] text-ink/70 transition-colors duration-200 hover:bg-brand-soft data-[active]:border-brand data-[active]:bg-brand-soft data-[active]:text-brand sm:px-1 sm:py-5 sm:text-[14px]"
               >
                 <img src="images/money 1.png" alt="" class="mx-auto pb-2" />
                 <p>Transfer Money</p>
               </div>
             </div>
-            <div class="flex justify-between mt-4">
+            <div class="mt-4 flex justify-between">
               <div
                 id="cupon"
-                class="w-[31%] border px-6 py-5 rounded-2xl border-[#080808]/10 text-[#080808]/70 text-[14px] cursor-pointer"
+                class="w-[31%] cursor-pointer rounded-2xl border border-ink/10 px-1.5 py-4 text-[13px] text-ink/70 transition-colors duration-200 hover:bg-brand-soft data-[active]:border-brand data-[active]:bg-brand-soft data-[active]:text-brand sm:px-6 sm:py-5 sm:text-[14px]"
               >
                 <img src="images/financial 1.png" alt="" class="mx-auto pb-2" />
                 <p>Get Bonus</p>
               </div>
               <div
                 id="billPage"
-                class="w-[31%] border px-6 py-5 rounded-2xl border-[#080808]/10 text-[#080808]/70 text-[14px] cursor-pointer"
+                class="w-[31%] cursor-pointer rounded-2xl border border-ink/10 px-1.5 py-4 text-[13px] text-ink/70 transition-colors duration-200 hover:bg-brand-soft data-[active]:border-brand data-[active]:bg-brand-soft data-[active]:text-brand sm:px-6 sm:py-5 sm:text-[14px]"
               >
                 <img src="images/purse 1.png" alt="" class="mx-auto pb-2" />
                 <p>Pay Bill</p>
               </div>
               <div
                 id="tranPage"
-                class="w-[31%] border px-6 py-5 rounded-2xl border-[#080808]/10 text-[#080808]/70 text-[14px] cursor-pointer"
+                class="w-[31%] cursor-pointer rounded-2xl border border-ink/10 px-1.5 py-4 text-[13px] text-ink/70 transition-colors duration-200 hover:bg-brand-soft data-[active]:border-brand data-[active]:bg-brand-soft data-[active]:text-brand sm:px-6 sm:py-5 sm:text-[14px]"
               >
                 <img
                   src="images/transaction 1.png"
@@ -184,103 +244,115 @@
             <!-- 3rd part -->
           </div>
           <!-- 4th part -->
-          <div class="pt-6 px-6" id="defPart">
+          <div class="px-4 pb-4 pt-6 sm:px-6 sm:pb-0" id="defPart">
             <!-- Latest -->
             <div class="flex justify-between pb-4">
-              <div class="text-[18px] font-semibold text-[#080808]/90">
+              <div class="text-[18px] font-semibold text-ink/90">
                 Latest Payment
               </div>
-              <div class="text-[14px] text-[#080808]/50 cursor-pointer">
+              <div class="cursor-pointer text-[14px] text-ink/50">
                 View All
               </div>
             </div>
             <!-- Latest -->
             <!-- Items -->
-            <div
-              class="bg-white border border-[#080808]/10 rounded-xl px-4 py-3 mb-3.5"
-            >
-              <div class="flex justify-between items-center">
+            <div class="mb-3.5 rounded-xl border border-ink/10 bg-white px-4 py-3">
+              <div class="flex items-center justify-between">
                 <div class="flex">
                   <img src="images/Dwallet 2.png" alt="" />
                   <div class="pl-3">
-                    <h4
-                      class="text-[#080808]/70 font-semibold text-4 text-start"
-                    >
+                    <h4 class="text-start font-semibold text-ink/70">
                       Electricity Bill
                     </h4>
-                    <p class="text-[#080808]/70 text-3">Today 01:44 AM</p>
+                    <p class="text-ink/70">Today 01:44 AM</p>
                   </div>
                 </div>
-                <div class="">
-                  <i
-                    class="fa-solid fa-ellipsis-vertical cursor-pointer text-[#080808]/70 text-2xl"
-                  ></i>
+                <div>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    class="size-6 shrink-0 cursor-pointer text-ink/70"
+                  >
+                    <circle cx="12" cy="5" r="1.75"></circle>
+                    <circle cx="12" cy="12" r="1.75"></circle>
+                    <circle cx="12" cy="19" r="1.75"></circle>
+                  </svg>
                 </div>
               </div>
             </div>
-            <div
-              class="bg-white border border-[#080808]/10 rounded-xl px-4 py-3 mb-3.5"
-            >
-              <div class="flex justify-between items-center">
+            <div class="mb-3.5 rounded-xl border border-ink/10 bg-white px-4 py-3">
+              <div class="flex items-center justify-between">
                 <div class="flex">
                   <img src="images/Dwallet 2.png" alt="" />
                   <div class="pl-3">
-                    <h4
-                      class="text-[#080808]/70 font-semibold text-4 text-start"
-                    >
+                    <h4 class="text-start font-semibold text-ink/70">
                       Electricity Bill
                     </h4>
-                    <p class="text-[#080808]/70 text-3">Today 01:44 AM</p>
+                    <p class="text-ink/70">Today 01:44 AM</p>
                   </div>
                 </div>
-                <div class="">
-                  <i
-                    class="fa-solid fa-ellipsis-vertical cursor-pointer text-[#080808]/70 text-2xl"
-                  ></i>
+                <div>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    class="size-6 shrink-0 cursor-pointer text-ink/70"
+                  >
+                    <circle cx="12" cy="5" r="1.75"></circle>
+                    <circle cx="12" cy="12" r="1.75"></circle>
+                    <circle cx="12" cy="19" r="1.75"></circle>
+                  </svg>
                 </div>
               </div>
             </div>
-            <div
-              class="bg-white border border-[#080808]/10 rounded-xl px-4 py-3 mb-3.5"
-            >
-              <div class="flex justify-between items-center">
+            <div class="mb-3.5 rounded-xl border border-ink/10 bg-white px-4 py-3">
+              <div class="flex items-center justify-between">
                 <div class="flex">
                   <img src="images/Dwallet 2.png" alt="" />
                   <div class="pl-3">
-                    <h4
-                      class="text-[#080808]/70 font-semibold text-4 text-start"
-                    >
+                    <h4 class="text-start font-semibold text-ink/70">
                       Electricity Bill
                     </h4>
-                    <p class="text-[#080808]/70 text-3">Today 01:44 AM</p>
+                    <p class="text-ink/70">Today 01:44 AM</p>
                   </div>
                 </div>
-                <div class="">
-                  <i
-                    class="fa-solid fa-ellipsis-vertical cursor-pointer text-[#080808]/70 text-2xl"
-                  ></i>
+                <div>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    class="size-6 shrink-0 cursor-pointer text-ink/70"
+                  >
+                    <circle cx="12" cy="5" r="1.75"></circle>
+                    <circle cx="12" cy="12" r="1.75"></circle>
+                    <circle cx="12" cy="19" r="1.75"></circle>
+                  </svg>
                 </div>
               </div>
             </div>
-            <div
-              class="bg-white border border-[#080808]/10 rounded-xl px-4 py-3 mb-3.5"
-            >
-              <div class="flex justify-between items-center">
+            <div class="mb-3.5 rounded-xl border border-ink/10 bg-white px-4 py-3">
+              <div class="flex items-center justify-between">
                 <div class="flex">
                   <img src="images/Dwallet 2.png" alt="" />
                   <div class="pl-3">
-                    <h4
-                      class="text-[#080808]/70 font-semibold text-4 text-start"
-                    >
+                    <h4 class="text-start font-semibold text-ink/70">
                       Electricity Bill
                     </h4>
-                    <p class="text-[#080808]/70 text-3">Today 01:44 AM</p>
+                    <p class="text-ink/70">Today 01:44 AM</p>
                   </div>
                 </div>
-                <div class="">
-                  <i
-                    class="fa-solid fa-ellipsis-vertical cursor-pointer text-[#080808]/70 text-2xl"
-                  ></i>
+                <div>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    class="size-6 shrink-0 cursor-pointer text-ink/70"
+                  >
+                    <circle cx="12" cy="5" r="1.75"></circle>
+                    <circle cx="12" cy="12" r="1.75"></circle>
+                    <circle cx="12" cy="19" r="1.75"></circle>
+                  </svg>
                 </div>
               </div>
             </div>
@@ -288,26 +360,24 @@
           </div>
           <!-- 4th part -->
           <!-- 4th part Two -->
-          <div class="pt-3 px-6" id="addMon" hidden>
+          <div class="px-4 pb-6 pt-3 sm:px-6 sm:pb-0" id="addMon" hidden>
             <!-- Latest -->
             <div class="pb-3">
-              <div
-                class="text-[18px] font-semibold text-[#080808]/90 text-start"
-              >
+              <div class="text-start text-[18px] font-semibold text-ink/90">
                 Add Money
               </div>
             </div>
             <!-- Latest -->
             <!-- Items -->
-            <div class="bg-white rounded-3xl px-6 py-4">
-              <div class="">
+            <div class="rounded-3xl bg-white px-4 py-4 sm:px-6">
+              <div>
                 <label
-                  class="label text-[#080808]/70 w-[340px] py-2 font-semibold"
+                  class="inline-block w-full max-w-[340px] py-2 text-left font-semibold text-ink/70"
                   >Select A Bank</label
                 >
 
                 <select
-                  class="bg-[#F4F5F7] border-none px-5 py-3.5 w-[350px] rounded-4xl font-light text-[#080808] outline-none"
+                  class="w-full max-w-[350px] rounded-4xl bg-surface px-5 py-3.5 font-light text-ink outline-none"
                 >
                   <option class="text-black" disabled selected>
                     Select a Bank
@@ -320,41 +390,42 @@
                 </select>
 
                 <label
-                  class="label text-[#080808]/70 w-[340px] py-2 font-semibold"
+                  class="inline-block w-full max-w-[340px] py-2 text-left font-semibold text-ink/70"
                   >Bank Account Number</label
                 >
 
                 <input
                   type="text"
-                  class="input outline-0 bg-[#F4F5F7] text-[#080808] px-5 rounded-4xl py-6 w-[350px]"
+                  class="h-[50px] w-full max-w-[350px] rounded-4xl bg-surface px-5 text-left text-sm text-ink outline-none placeholder:text-ink/50"
                   id="accNum"
                   placeholder="Enter 11 digit account number"
                 />
                 <label
-                  class="label text-[#080808]/70 w-[340px] py-2 font-semibold"
+                  class="inline-block w-full max-w-[340px] py-2 text-left font-semibold text-ink/70"
                   >Amount to Add</label
                 >
 
                 <input
                   type="number"
-                  class="input outline-0 bg-[#F4F5F7] text-[#080808] px-5 rounded-4xl py-6 w-[350px]"
+                  class="h-[50px] w-full max-w-[350px] rounded-4xl bg-surface px-5 text-left text-sm text-ink outline-none placeholder:text-ink/50"
                   id="amountSend"
                   placeholder="Add Amount to withdraw"
                 />
                 <label
-                  class="label text-[#080808]/70 w-[340px] py-2 font-semibold"
+                  class="inline-block w-full max-w-[340px] py-2 text-left font-semibold text-ink/70"
                   >Pin Number</label
                 >
 
                 <input
                   type="password"
-                  class="input outline-0 bg-[#F4F5F7] text-[#080808] px-5 rounded-4xl py-6 w-[350px]"
+                  class="h-[50px] w-full max-w-[350px] rounded-4xl bg-surface px-5 text-left text-sm text-ink outline-none placeholder:text-ink/50"
                   id="pinNum"
                   placeholder="Enter 4 digit pin number"
                 />
 
                 <button
-                  class="btn shadow-none mt-5 mb-2 border-0 text-xl bg-[#0874F2] text-[#ffffff] rounded-4xl w-[350px] py-7"
+                  type="button"
+                  class="mb-2 mt-5 inline-flex h-14 w-full max-w-[350px] cursor-pointer items-center justify-center rounded-4xl bg-brand px-4 text-xl font-semibold text-white transition-colors duration-200 hover:bg-brand/90 active:translate-y-px"
                   id="addMonBtn"
                 >
                   Add Money
@@ -365,55 +436,54 @@
           </div>
           <!-- 4th part Two -->
           <!-- 4th part Three -->
-          <div class="pt-7 px-7" id="cashOut" hidden>
+          <div class="px-4 pb-6 pt-6 sm:px-7 sm:pb-0 sm:pt-7" id="cashOut" hidden>
             <!-- Latest -->
             <div class="pb-3">
-              <div
-                class="text-[18px] font-semibold text-[#080808]/90 text-start"
-              >
+              <div class="text-start text-[18px] font-semibold text-ink/90">
                 Cash Out
               </div>
             </div>
             <!-- Latest -->
             <!-- Items -->
-            <div class="bg-white rounded-3xl p-5">
-              <div class="">
+            <div class="rounded-3xl bg-white p-4 sm:p-5">
+              <div>
                 <label
-                  class="label text-[#080808]/70 w-[340px] py-2 font-semibold"
+                  class="inline-block w-full max-w-[340px] py-2 text-left font-semibold text-ink/70"
                   >Agent Number</label
                 >
 
                 <input
                   type="text"
-                  class="input outline-0 bg-[#F4F5F7] text-[#080808] px-5 rounded-4xl py-6 w-[350px]"
+                  class="h-[50px] w-full max-w-[350px] rounded-4xl bg-surface px-5 text-left text-sm text-ink outline-none placeholder:text-ink/50"
                   id="agentNum"
                   placeholder="Enter 11 digit number"
                 />
                 <label
-                  class="label text-[#080808]/70 w-[340px] py-2 font-semibold"
+                  class="inline-block w-full max-w-[340px] py-2 text-left font-semibold text-ink/70"
                   >Amount</label
                 >
 
                 <input
                   type="number"
-                  class="input outline-0 bg-[#F4F5F7] text-[#080808] px-5 rounded-4xl py-6 w-[350px]"
+                  class="h-[50px] w-full max-w-[350px] rounded-4xl bg-surface px-5 text-left text-sm text-ink outline-none placeholder:text-ink/50"
                   id="cashAmount"
                   placeholder="Enter amount to withdraw"
                 />
                 <label
-                  class="label text-[#080808]/70 w-[340px] py-2 font-semibold"
+                  class="inline-block w-full max-w-[340px] py-2 text-left font-semibold text-ink/70"
                   >Pin Number</label
                 >
 
                 <input
                   type="password"
-                  class="input outline-0 bg-[#F4F5F7] text-[#080808] px-5 rounded-4xl py-6 w-[350px]"
+                  class="h-[50px] w-full max-w-[350px] rounded-4xl bg-surface px-5 text-left text-sm text-ink outline-none placeholder:text-ink/50"
                   id="pasNum"
                   placeholder="Enter 4 digit pin number"
                 />
 
                 <button
-                  class="btn shadow-none mt-7 mb-2 border-0 text-xl bg-[#0874F2] text-[#ffffff] rounded-4xl w-[350px] py-7"
+                  type="button"
+                  class="mb-2 mt-7 inline-flex h-14 w-full max-w-[350px] cursor-pointer items-center justify-center rounded-4xl bg-brand px-4 text-xl font-semibold text-white transition-colors duration-200 hover:bg-brand/90 active:translate-y-px"
                   id="cashBtn"
                 >
                   Withdraw Money
@@ -424,55 +494,54 @@
           </div>
           <!-- 4th part Three -->
           <!-- 4th part Four -->
-          <div class="pt-7 px-7" id="transfer" hidden>
+          <div class="px-4 pb-6 pt-6 sm:px-7 sm:pb-0 sm:pt-7" id="transfer" hidden>
             <!-- Latest -->
             <div class="pb-3">
-              <div
-                class="text-[18px] font-semibold text-[#080808]/90 text-start"
-              >
+              <div class="text-start text-[18px] font-semibold text-ink/90">
                 Transfer Money
               </div>
             </div>
             <!-- Latest -->
             <!-- Items -->
-            <div class="bg-white rounded-3xl p-5">
-              <div class="">
+            <div class="rounded-3xl bg-white p-4 sm:p-5">
+              <div>
                 <label
-                  class="label text-[#080808]/70 w-[340px] py-2 font-semibold"
+                  class="inline-block w-full max-w-[340px] py-2 text-left font-semibold text-ink/70"
                   >User Account Number</label
                 >
 
                 <input
                   type="text"
-                  class="input outline-0 bg-[#F4F5F7] text-[#080808] px-5 rounded-4xl py-6 w-[350px]"
+                  class="h-[50px] w-full max-w-[350px] rounded-4xl bg-surface px-5 text-left text-sm text-ink outline-none placeholder:text-ink/50"
                   id="tAgentNum"
                   placeholder="Enter 11 digit number"
                 />
                 <label
-                  class="label text-[#080808]/70 w-[340px] py-2 font-semibold"
+                  class="inline-block w-full max-w-[340px] py-2 text-left font-semibold text-ink/70"
                   >Amount</label
                 >
 
                 <input
                   type="number"
-                  class="input outline-0 bg-[#F4F5F7] text-[#080808] px-5 rounded-4xl py-6 w-[350px]"
+                  class="h-[50px] w-full max-w-[350px] rounded-4xl bg-surface px-5 text-left text-sm text-ink outline-none placeholder:text-ink/50"
                   id="tCashAm"
                   placeholder="Enter amount to transfer"
                 />
                 <label
-                  class="label text-[#080808]/70 w-[340px] py-2 font-semibold"
+                  class="inline-block w-full max-w-[340px] py-2 text-left font-semibold text-ink/70"
                   >Pin Number</label
                 >
 
                 <input
                   type="password"
-                  class="input outline-0 bg-[#F4F5F7] text-[#080808] px-5 rounded-4xl py-6 w-[350px]"
+                  class="h-[50px] w-full max-w-[350px] rounded-4xl bg-surface px-5 text-left text-sm text-ink outline-none placeholder:text-ink/50"
                   id="tPass"
                   placeholder="Enter 4 digit pin number"
                 />
 
                 <button
-                  class="btn shadow-none mt-7 mb-2 border-0 text-xl bg-[#0874F2] text-[#ffffff] rounded-4xl w-[350px] py-7"
+                  type="button"
+                  class="mb-2 mt-7 inline-flex h-14 w-full max-w-[350px] cursor-pointer items-center justify-center rounded-4xl bg-brand px-4 text-xl font-semibold text-white transition-colors duration-200 hover:bg-brand/90 active:translate-y-px"
                   id="sendBtn"
                 >
                   Send Now
@@ -483,33 +552,32 @@
           </div>
           <!-- 4th part Four -->
           <!-- 4th part Five -->
-          <div class="pt-7 px-7" id="cuponPage" hidden>
+          <div class="px-4 pb-6 pt-6 sm:px-7 sm:pb-0 sm:pt-7" id="cuponPage" hidden>
             <!-- Latest -->
             <div class="pb-3">
-              <div
-                class="text-[18px] font-semibold text-[#080808]/90 text-start"
-              >
+              <div class="text-start text-[18px] font-semibold text-ink/90">
                 Get Bonus
               </div>
             </div>
             <!-- Latest -->
             <!-- Items -->
-            <div class="bg-white rounded-3xl p-5">
-              <div class="">
+            <div class="rounded-3xl bg-white p-4 sm:p-5">
+              <div>
                 <label
-                  class="label text-[#080808]/70 w-[340px] py-2 font-semibold"
+                  class="inline-block w-full max-w-[340px] py-2 text-left font-semibold text-ink/70"
                   >Enter Bonus Coupon</label
                 >
 
                 <input
                   type="text"
-                  class="input outline-0 bg-[#F4F5F7] text-[#080808] px-5 rounded-4xl py-6 w-[350px]"
+                  class="h-[50px] w-full max-w-[350px] rounded-4xl bg-surface px-5 text-left text-sm text-ink outline-none placeholder:text-ink/50"
                   id="cuponNum"
                   placeholder="Enter your coupon"
                 />
 
                 <button
-                  class="btn shadow-none mt-7 mb-2 border-0 text-xl bg-[#0874F2] text-[#ffffff] rounded-4xl w-[350px] py-7"
+                  type="button"
+                  class="mb-2 mt-7 inline-flex h-14 w-full max-w-[350px] cursor-pointer items-center justify-center rounded-4xl bg-brand px-4 text-xl font-semibold text-white transition-colors duration-200 hover:bg-brand/90 active:translate-y-px"
                   id="cuponbtn"
                 >
                   Get Bonus
@@ -520,26 +588,24 @@
           </div>
           <!-- 4th part Five -->
           <!-- 4th part Six -->
-          <div class="pt-3 px-6" id="payBill" hidden>
+          <div class="px-4 pb-6 pt-3 sm:px-6 sm:pb-0" id="payBill" hidden>
             <!-- Latest -->
             <div class="pb-3">
-              <div
-                class="text-[18px] font-semibold text-[#080808]/90 text-start"
-              >
+              <div class="text-start text-[18px] font-semibold text-ink/90">
                 Pay Bill
               </div>
             </div>
             <!-- Latest -->
             <!-- Items -->
-            <div class="bg-white rounded-3xl px-6 py-4">
-              <div class="">
+            <div class="rounded-3xl bg-white px-4 py-4 sm:px-6">
+              <div>
                 <label
-                  class="label text-[#080808]/70 w-[340px] py-2 font-semibold"
+                  class="inline-block w-full max-w-[340px] py-2 text-left font-semibold text-ink/70"
                   >Select To Pay</label
                 >
 
                 <select
-                  class="bg-[#F4F5F7] border-none px-5 py-3.5 w-[350px] rounded-4xl font-light text-[#080808] outline-none"
+                  class="w-full max-w-[350px] rounded-4xl bg-surface px-5 py-3.5 font-light text-ink outline-none"
                 >
                   <option class="text-black" disabled selected>
                     Select back
@@ -552,41 +618,42 @@
                 </select>
 
                 <label
-                  class="label text-[#080808]/70 w-[340px] py-2 font-semibold"
+                  class="inline-block w-full max-w-[340px] py-2 text-left font-semibold text-ink/70"
                   >Biller Account Number</label
                 >
 
                 <input
                   type="text"
-                  class="input outline-0 bg-[#F4F5F7] text-[#080808] px-5 rounded-4xl py-6 w-[350px]"
+                  class="h-[50px] w-full max-w-[350px] rounded-4xl bg-surface px-5 text-left text-sm text-ink outline-none placeholder:text-ink/50"
                   id="billNum"
                   placeholder="Enter account number"
                 />
                 <label
-                  class="label text-[#080808]/70 w-[340px] py-2 font-semibold"
+                  class="inline-block w-full max-w-[340px] py-2 text-left font-semibold text-ink/70"
                   >Amount to Pay</label
                 >
 
                 <input
                   type="number"
-                  class="input outline-0 bg-[#F4F5F7] text-[#080808] px-5 rounded-4xl py-6 w-[350px]"
+                  class="h-[50px] w-full max-w-[350px] rounded-4xl bg-surface px-5 text-left text-sm text-ink outline-none placeholder:text-ink/50"
                   id="billAmo"
                   placeholder="Add Amount to pay"
                 />
                 <label
-                  class="label text-[#080808]/70 w-[340px] py-2 font-semibold"
+                  class="inline-block w-full max-w-[340px] py-2 text-left font-semibold text-ink/70"
                   >Pin Number</label
                 >
 
                 <input
                   type="password"
-                  class="input outline-0 bg-[#F4F5F7] text-[#080808] px-5 rounded-4xl py-6 w-[350px]"
+                  class="h-[50px] w-full max-w-[350px] rounded-4xl bg-surface px-5 text-left text-sm text-ink outline-none placeholder:text-ink/50"
                   id="billpin"
                   placeholder="Enter 4 digit pin number"
                 />
 
                 <button
-                  class="btn shadow-none mt-5 mb-2 border-0 text-xl bg-[#0874F2] text-[#ffffff] rounded-4xl w-[350px] py-7"
+                  type="button"
+                  class="mb-2 mt-5 inline-flex h-14 w-full max-w-[350px] cursor-pointer items-center justify-center rounded-4xl bg-brand px-4 text-xl font-semibold text-white transition-colors duration-200 hover:bg-brand/90 active:translate-y-px"
                   id="payBtn"
                 >
                   Pay Now
@@ -597,105 +664,115 @@
           </div>
           <!-- 4th part Six -->
           <!-- 4th part Seven-->
-          <div class="pt-6 px-6" id="transaction" hidden>
+          <div class="px-4 pb-6 pt-6 sm:px-6 sm:pb-0" id="transaction" hidden>
             <!-- Latest -->
             <div class="flex justify-between pb-4">
-              <div class="text-[18px] font-semibold text-[#080808]/90">
+              <div class="text-[18px] font-semibold text-ink/90">
                 Transaction History
               </div>
-              <div class="text-[14px] text-[#080808]/50 cursor-pointer">
+              <div class="cursor-pointer text-[14px] text-ink/50">
                 View All
               </div>
             </div>
             <!-- Latest -->
             <!-- Items -->
-            <div
-              class="bg-white border border-[#080808]/10 rounded-xl px-4 py-3 mb-3.5"
-            >
-              <div class="flex justify-between items-center">
+            <div class="mb-3.5 rounded-xl border border-ink/10 bg-white px-4 py-3">
+              <div class="flex items-center justify-between">
                 <div class="flex">
                   <img src="images/Dwallet 2.png" alt="" />
                   <div class="pl-3">
-                    <h4
-                      class="text-[#080808]/70 font-semibold text-4 text-start"
-                    >
+                    <h4 class="text-start font-semibold text-ink/70">
                       Electricity Bill
                     </h4>
-                    <p class="text-[#080808]/70 text-3">Today 01:44 AM</p>
+                    <p class="text-ink/70">Today 01:44 AM</p>
                   </div>
                 </div>
-                <div class="">
-                  <i
-                    class="fa-solid fa-ellipsis-vertical cursor-pointer text-[#080808]/70 text-2xl"
-                  ></i>
+                <div>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    class="size-6 shrink-0 cursor-pointer text-ink/70"
+                  >
+                    <circle cx="12" cy="5" r="1.75"></circle>
+                    <circle cx="12" cy="12" r="1.75"></circle>
+                    <circle cx="12" cy="19" r="1.75"></circle>
+                  </svg>
                 </div>
               </div>
             </div>
-            <div
-              class="bg-white border border-[#080808]/10 rounded-xl px-4 py-3 mb-3.5"
-            >
-              <div class="flex justify-between items-center">
+            <div class="mb-3.5 rounded-xl border border-ink/10 bg-white px-4 py-3">
+              <div class="flex items-center justify-between">
                 <div class="flex">
                   <img src="images/Dwallet 2.png" alt="" />
                   <div class="pl-3">
-                    <h4
-                      class="text-[#080808]/70 font-semibold text-4 text-start"
-                    >
+                    <h4 class="text-start font-semibold text-ink/70">
                       Bank Deposit
                     </h4>
-                    <p class="text-[#080808]/70 text-3">Today 01:44 AM</p>
+                    <p class="text-ink/70">Today 01:44 AM</p>
                   </div>
                 </div>
-                <div class="">
-                  <i
-                    class="fa-solid fa-ellipsis-vertical cursor-pointer text-[#080808]/70 text-2xl"
-                  ></i>
+                <div>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    class="size-6 shrink-0 cursor-pointer text-ink/70"
+                  >
+                    <circle cx="12" cy="5" r="1.75"></circle>
+                    <circle cx="12" cy="12" r="1.75"></circle>
+                    <circle cx="12" cy="19" r="1.75"></circle>
+                  </svg>
                 </div>
               </div>
             </div>
-            <div
-              class="bg-white border border-[#080808]/10 rounded-xl px-4 py-3 mb-3.5"
-            >
-              <div class="flex justify-between items-center">
+            <div class="mb-3.5 rounded-xl border border-ink/10 bg-white px-4 py-3">
+              <div class="flex items-center justify-between">
                 <div class="flex">
                   <img src="images/Dwallet 2.png" alt="" />
                   <div class="pl-3">
-                    <h4
-                      class="text-[#080808]/70 font-semibold text-4 text-start"
-                    >
+                    <h4 class="text-start font-semibold text-ink/70">
                       Mobile Recharge
                     </h4>
-                    <p class="text-[#080808]/70 text-3 text-start">
-                      Today 01:44 AM
-                    </p>
+                    <p class="text-start text-ink/70">Today 01:44 AM</p>
                   </div>
                 </div>
-                <div class="">
-                  <i
-                    class="fa-solid fa-ellipsis-vertical cursor-pointer text-[#080808]/70 text-2xl"
-                  ></i>
+                <div>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    class="size-6 shrink-0 cursor-pointer text-ink/70"
+                  >
+                    <circle cx="12" cy="5" r="1.75"></circle>
+                    <circle cx="12" cy="12" r="1.75"></circle>
+                    <circle cx="12" cy="19" r="1.75"></circle>
+                  </svg>
                 </div>
               </div>
             </div>
-            <div
-              class="bg-white border border-[#080808]/10 rounded-xl px-4 py-3 mb-3.5"
-            >
-              <div class="flex justify-between items-center">
+            <div class="mb-3.5 rounded-xl border border-ink/10 bg-white px-4 py-3">
+              <div class="flex items-center justify-between">
                 <div class="flex">
                   <img src="images/Dwallet 2.png" alt="" />
                   <div class="pl-3">
-                    <h4
-                      class="text-[#080808]/70 font-semibold text-4 text-start"
-                    >
+                    <h4 class="text-start font-semibold text-ink/70">
                       Gas Bill
                     </h4>
-                    <p class="text-[#080808]/70 text-3">Today 01:44 AM</p>
+                    <p class="text-ink/70">Today 01:44 AM</p>
                   </div>
                 </div>
-                <div class="">
-                  <i
-                    class="fa-solid fa-ellipsis-vertical cursor-pointer text-[#080808]/70 text-2xl"
-                  ></i>
+                <div>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    class="size-6 shrink-0 cursor-pointer text-ink/70"
+                  >
+                    <circle cx="12" cy="5" r="1.75"></circle>
+                    <circle cx="12" cy="12" r="1.75"></circle>
+                    <circle cx="12" cy="19" r="1.75"></circle>
+                  </svg>
                 </div>
               </div>
             </div>
@@ -708,7 +785,6 @@
     </div>
     <!-- First Page End -->
 
-    <script src="js/all.min.js"></script>
     <script src="js/script.js"></script>
   </body>
 </html>

@@ -1,5 +1,12 @@
 @import "tailwindcss";
-@plugin "daisyui";
+
 @theme {
   --font-desi: "Outfit", sans-serif;
+
+  /* Brand palette */
+  --color-brand: #0874f2;
+  --color-brand-soft: #f3f8fe;
+  --color-ink: #080808;
+  --color-surface: #f4f5f7;
+  --color-backdrop: #1d232a;
 }

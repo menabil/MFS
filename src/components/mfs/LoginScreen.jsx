@@ -23,7 +23,7 @@ export const LoginScreen = ({ onSubmit }) => {
 
   return (
     <div className="flex min-h-dvh items-center justify-center text-center sm:px-4 sm:py-6">
-      <PhoneShell innerClassName="flex flex-col items-center justify-center px-4 py-6">
+      <PhoneShell innerClassName="relative flex flex-col items-center justify-center px-4 py-6">
         <Image
           src="/images/logo.png"
           alt="Payooo Logo"
@@ -35,7 +35,7 @@ export const LoginScreen = ({ onSubmit }) => {
 
         <form
           onSubmit={handleSubmit}
-          className="w-full max-w-[380px] rounded-3xl bg-white p-5"
+          className="w-full max-w-[380px] rounded-3xl border-[1.5px] border-ink/15 bg-white p-5 shadow-[var(--shadow-card)]"
         >
           <label
             className="inline-block w-full py-2 text-left font-semibold text-ink"
@@ -76,7 +76,7 @@ export const LoginScreen = ({ onSubmit }) => {
           />
 
           <div className="flex items-center justify-end pt-2 text-sm text-ink/60">
-            <button type="button" onClick={() => setShowPin((value) => !value)} className="cursor-pointer">{showPin ? "Hide PIN" : "Show PIN"}</button>
+            <button type="button" onClick={() => setShowPin((value) => !value)} className="cursor-pointer text-ink/55 transition-colors hover:text-ink">{showPin ? "Hide PIN" : "Show PIN"}</button>
           </div>
 
           <Button className="mt-7" type="submit" disabled={loading}>

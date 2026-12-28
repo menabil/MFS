@@ -29,7 +29,7 @@ export const CashOutScreen = ({ onSubmit }) => {
 
   return (
     <ScreenContainer title="Cash Out">
-      <form onSubmit={handleSubmit} className="rounded-3xl bg-white p-4 sm:p-5">
+      <form onSubmit={handleSubmit} className="rounded-3xl border-[1.5px] border-ink/15 bg-white p-4 shadow-[var(--shadow-card)] sm:p-5">
         <Field label="Agent Number" id="agentNum">
           <input
             id="agentNum"

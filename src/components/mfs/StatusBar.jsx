@@ -1,51 +1,23 @@
 export const StatusBar = () => {
   return (
-    <div className="flex items-center justify-between">
-      <div className="text-black">9:14</div>
-      <div className="flex gap-2 text-black">
-        <div className="flex items-center" aria-label="Signal">
-          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" className="size-4">
-            <rect x="1" y="10" width="2.5" height="5" rx="1" />
-            <rect x="5" y="7.5" width="2.5" height="7.5" rx="1" />
-            <rect x="9" y="5" width="2.5" height="10" rx="1" />
-            <rect x="13" y="2" width="2.5" height="13" rx="1" />
-          </svg>
-        </div>
-        <div className="flex items-center" aria-label="Wifi">
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-            className="size-4"
-          >
-            <path d="M12 20h.01" />
-            <path d="M2 8.82a15 15 0 0 1 20 0" />
-            <path d="M5 12.859a10 10 0 0 1 14 0" />
-            <path d="M8.5 16.429a5 5 0 0 1 7 0" />
-          </svg>
-        </div>
-        <div className="flex items-center" aria-label="Battery">
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-            className="size-4"
-          >
-            <rect width="16" height="10" x="2" y="7" rx="2" ry="2" />
-            <line x1="22" x2="22" y1="11" y2="13" />
-            <line x1="6" x2="6" y1="11" y2="13" />
-            <line x1="10" x2="10" y1="11" y2="13" />
-            <line x1="14" x2="14" y1="11" y2="13" />
-          </svg>
-        </div>
+    <div className="flex h-6 items-center justify-between text-black">
+      <span className="text-[15px] font-semibold leading-none tracking-tight">9:14</span>
+      <div className="flex items-center gap-1.5">
+        <svg viewBox="0 0 18 14" fill="currentColor" aria-label="Cellular signal" role="img" className="h-[14px] w-[18px]">
+          <rect x="1" y="9" width="3" height="4" rx="1" />
+          <rect x="5.5" y="6.5" width="3" height="6.5" rx="1" />
+          <rect x="10" y="3.5" width="3" height="9.5" rx="1" />
+          <rect x="14.5" y="1" width="3" height="12" rx="1" />
+        </svg>
+        <svg viewBox="0 0 18 14" fill="none" aria-label="Wi-Fi" role="img" className="h-[14px] w-[18px]">
+          <path d="M1.5 4.6a11.4 11.4 0 0 1 15 0M4.2 7.3a7.3 7.3 0 0 1 9.6 0M6.9 10a3.2 3.2 0 0 1 4.2 0" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          <circle cx="9" cy="12" r="1" fill="currentColor" />
+        </svg>
+        <svg viewBox="0 0 26 14" fill="none" aria-label="Battery" role="img" className="h-[14px] w-[26px]">
+          <rect x="1" y="1.5" width="21" height="11" rx="3" stroke="currentColor" strokeWidth="1.4" />
+          <path d="M24 5v4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          <rect x="3.5" y="4" width="15" height="6" rx="1.5" fill="currentColor" />
+        </svg>
       </div>
     </div>
   );

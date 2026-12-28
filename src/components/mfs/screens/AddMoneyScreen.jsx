@@ -29,7 +29,7 @@ export const AddMoneyScreen = ({ onSubmit }) => {
 
   return (
     <ScreenContainer title="Add Money" className="pt-3 sm:px-6 sm:pt-3">
-      <form onSubmit={handleSubmit} className="rounded-3xl bg-white px-4 py-4 sm:px-6">
+      <form onSubmit={handleSubmit} className="rounded-3xl border-[1.5px] border-ink/15 bg-white px-4 py-4 shadow-[var(--shadow-card)] sm:px-6">
         <Field label="Select A Bank" id="bank">
           <select
             id="bank"
@@ -60,8 +60,6 @@ export const AddMoneyScreen = ({ onSubmit }) => {
             required
           />
         </Field>
-        <QuickAmounts value={amount} onChange={setAmount} />
-
         <Field label="Amount to Add" id="amountSend">
           <input
             id="amountSend"
@@ -73,6 +71,7 @@ export const AddMoneyScreen = ({ onSubmit }) => {
             min="0.01" step="any" required
           />
         </Field>
+        <QuickAmounts value={amount} onChange={setAmount} />
 
         <Field label="Pin Number" id="pinNum">
           <input

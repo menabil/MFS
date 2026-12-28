@@ -15,7 +15,7 @@ export const LatestPayments = ({ transactions = [], onViewAll, onSelect }) => {
         <button
           type="button"
           onClick={onViewAll}
-          className="cursor-pointer text-[14px] text-ink/50"
+          className="cursor-pointer text-[14px] text-ink/55 transition-colors hover:text-ink"
         >
           View All
         </button>

@@ -7,6 +7,37 @@
   --color-brand: #0874f2;
   --color-brand-soft: #f3f8fe;
   --color-ink: #080808;
-  --color-surface: #f4f5f7;
+  --color-surface: #f0f0f0;
   --color-backdrop: #1d232a;
+
+  --shadow-card: 0 1px 4px rgba(0, 0, 0, 0.04), 0 4px 10px rgba(0, 0, 0, 0.03);
+  --shadow-card-sm: 0 1px 2px rgba(0, 0, 0, 0.04), 0 2px 6px rgba(0, 0, 0, 0.03);
+  --shadow-brand: 0 1px 4px rgba(0, 0, 0, 0.06), 0 4px 10px rgba(0, 0, 0, 0.04);
+}
+
+@media (min-width: 40rem) {
+  .mfs-phone-frame {
+    box-sizing: border-box;
+    width: min(448px, 94vw);
+    height: 970px;
+    min-height: 970px;
+    max-height: 970px;
+    flex: none;
+    margin: 1.5rem auto;
+    overflow: hidden;
+    border: 5px solid #6b6b6b;
+    border-radius: 52px;
+    background: #000;
+  }
+
+  .mfs-phone-screen {
+    top: 6px;
+    left: 6px;
+    right: auto;
+    bottom: auto;
+    width: calc(100% - 12px);
+    height: calc(100% - 12px);
+    min-height: 0;
+    border-radius: 46px;
+  }
 }

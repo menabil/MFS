@@ -22,7 +22,7 @@ export const LoginScreen = ({ onSubmit }) => {
   };
 
   return (
-    <div className="text-center sm:py-3">
+    <div className="flex min-h-dvh items-center justify-center text-center sm:px-4 sm:py-6">
       <PhoneShell innerClassName="flex flex-col items-center justify-center px-4 py-6">
         <Image
           src="/images/logo.png"

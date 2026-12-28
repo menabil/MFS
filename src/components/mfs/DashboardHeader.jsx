@@ -7,7 +7,7 @@ export const DashboardHeader = ({ balance, onHome, onLogout }) => {
   const [hidden, setHidden] = useState(false);
   const formattedBalance = new Intl.NumberFormat("en-BD", { maximumFractionDigits: 2 }).format(balance);
   return (
-    <div className="sticky top-0 z-[1] border-b-2 border-ink/10 bg-white p-5 sm:p-6">
+    <div className="sticky top-0 z-[2] border-b-2 border-ink/10 bg-white p-5 sm:p-6">
       <StatusBar />
       <div className="mt-5 flex flex-nowrap items-center justify-between gap-3 text-black">
         <div className="flex min-w-0 items-center">

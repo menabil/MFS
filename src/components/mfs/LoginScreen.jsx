@@ -22,7 +22,7 @@ export const LoginScreen = ({ onSubmit }) => {
   };
 
   return (
-    <div className="text-center sm:py-4">
+    <div className="text-center sm:py-3">
       <PhoneShell innerClassName="flex flex-col items-center justify-center px-4 py-6">
         <Image
           src="/images/logo.png"
@@ -30,15 +30,15 @@ export const LoginScreen = ({ onSubmit }) => {
           width={316}
           height={141}
           priority
-          className="mx-auto"
+          className="mx-auto h-auto w-[72%] max-w-[260px]"
         />
 
         <form
           onSubmit={handleSubmit}
-          className="w-full max-w-[400px] rounded-3xl bg-white p-5 sm:w-[400px]"
+          className="w-full max-w-[380px] rounded-3xl bg-white p-5"
         >
           <label
-            className="inline-block w-full max-w-[340px] py-2 text-left font-semibold text-ink"
+            className="inline-block w-full py-2 text-left font-semibold text-ink"
             htmlFor="phnNum"
           >
             Mobile Number
@@ -57,7 +57,7 @@ export const LoginScreen = ({ onSubmit }) => {
           />
 
           <label
-            className="inline-block w-full max-w-[340px] py-2 text-left font-semibold text-ink"
+            className="inline-block w-full py-2 text-left font-semibold text-ink"
             htmlFor="pasSw"
           >
             4 Digit Pin

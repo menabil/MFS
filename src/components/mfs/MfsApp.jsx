@@ -136,7 +136,7 @@ export const MfsApp = () => {
   return (
     <>
       {session ? (
-        <div className="text-center sm:py-4">
+        <div className="text-center sm:py-3">
           <PhoneShell>
             <DashboardHeader
               balance={account.balance}

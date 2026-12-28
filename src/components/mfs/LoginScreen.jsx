@@ -25,7 +25,7 @@ export const LoginScreen = ({ onSubmit }) => {
     <div className="flex min-h-dvh items-center justify-center text-center sm:px-4 sm:py-6">
       <PhoneShell innerClassName="relative flex flex-col items-center justify-center px-4 py-6">
         <Image
-          src="/images/logo.png"
+          src="/logo.png"
           alt="Payooo Logo"
           width={316}
           height={141}

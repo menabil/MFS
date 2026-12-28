@@ -29,12 +29,12 @@ export const COUPONS = {
 };
 
 export const ACTION_ITEMS = [
-  { id: "addMoney", label: "Add Money", icon: "/images/wallet.png" },
-  { id: "cashOut", label: "Cashout", icon: "/images/send.png" },
-  { id: "transfer", label: "Transfer Money", icon: "/images/money.png" },
-  { id: "bonus", label: "Get Bonus", icon: "/images/financial.png" },
-  { id: "payBill", label: "Pay Bill", icon: "/images/purse.png" },
-  { id: "transactions", label: "Transactions", icon: "/images/transaction.png" },
+  { id: "addMoney", label: "Add Money", icon: "/wallet.png" },
+  { id: "cashOut", label: "Cashout", icon: "/send.png" },
+  { id: "transfer", label: "Transfer Money", icon: "/money.png" },
+  { id: "bonus", label: "Get Bonus", icon: "/financial.png" },
+  { id: "payBill", label: "Pay Bill", icon: "/purse.png" },
+  { id: "transactions", label: "Transactions", icon: "/transaction.png" },
 ];
 
 /**

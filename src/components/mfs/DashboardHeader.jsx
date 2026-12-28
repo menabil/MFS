@@ -15,7 +15,7 @@ export const DashboardHeader = ({ balance, onHome, onLogout }) => {
             aria-label="Go to home"
             className="shrink-0 cursor-pointer"
           >
-            <Image src="/images/group.png" alt="" width={51} height={48} />
+            <Image src="/group.png" alt="" width={51} height={48} />
           </button>
           <div className="flex min-w-0 flex-col items-start pl-2 text-start">
             <h3 className="text-start text-[18px] font-bold">

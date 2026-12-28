@@ -7,14 +7,14 @@ export const ActionCard = ({ icon, label, active = false, onClick }) => {
       type="button"
       onClick={onClick}
       className={cn(
-        "w-[31%] cursor-pointer rounded-2xl border px-1.5 py-4 text-[13px] transition-colors duration-200 sm:px-6 sm:py-5 sm:text-[14px]",
+        "flex h-full w-full cursor-pointer flex-col items-center justify-center rounded-2xl border px-2 py-4 text-center text-[12px] font-medium leading-tight transition-colors duration-200 sm:px-2.5 sm:py-4 sm:text-[13px]",
         active
           ? "border-brand bg-brand-soft text-brand"
           : "border-ink/10 text-ink/70 hover:bg-brand-soft",
       )}
     >
-      <Image src={icon} alt="" width={24} height={24} className="mx-auto pb-2" />
-      <p>{label}</p>
+      <Image src={icon} alt="" width={24} height={24} className="mb-2 size-6 object-contain" />
+      <p className="whitespace-normal break-words">{label}</p>
     </button>
   );
 };

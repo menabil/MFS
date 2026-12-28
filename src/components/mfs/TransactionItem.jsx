@@ -8,10 +8,10 @@ export const TransactionItem = ({ title, time, amount, direction = "out", onClic
     <button type="button" onClick={onClick} className={cn("mb-3.5 block w-full rounded-xl border border-ink/10 bg-white px-4 py-3 text-left", onClick && "cursor-pointer hover:border-brand/40", selected && "border-brand")}>
       <div className="flex items-center justify-between gap-3">
         <div className="flex min-w-0">
-          <Image src="/images/dwallet.png" alt="" width={46} height={46} />
+          <Image src="/images/dwallet.png" alt="" width={46} height={46} className="shrink-0" />
           <div className="min-w-0 pl-3">
             <h4 className="truncate text-start font-semibold text-ink/70">{title}</h4>
-            <p className="truncate text-ink/70">{time}</p>
+            <p className="truncate text-start text-sm text-ink/50">{time}</p>
           </div>
         </div>
 

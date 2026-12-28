@@ -157,7 +157,7 @@ export const MfsApp = () => {
                 </div>
               )}
 
-              <div className="flex flex-wrap justify-between gap-y-4">
+              <div className="grid grid-cols-3 gap-3">
                 {ACTION_ITEMS.map((item) => (
                   <ActionCard
                     key={item.id}

@@ -6,6 +6,7 @@ import { PhoneShell } from "@/components/mfs/PhoneShell";
 import { DashboardHeader } from "@/components/mfs/DashboardHeader";
 import { ActionCard } from "@/components/mfs/ActionCard";
 import { LatestPayments } from "@/components/mfs/LatestPayments";
+import { TransactionDetail } from "@/components/mfs/TransactionDetail";
 import { Toast } from "@/components/ui/Toast";
 import { AddMoneyScreen } from "@/components/mfs/screens/AddMoneyScreen";
 import { CashOutScreen } from "@/components/mfs/screens/CashOutScreen";
@@ -23,6 +24,7 @@ import {
   logout,
   payBill,
   redeemBonus,
+  resetDemoData,
   transfer,
 } from "@/lib/mfsService";
 
@@ -42,6 +44,7 @@ export const MfsApp = () => {
   const [account, setAccount] = useState(EMPTY_ACCOUNT);
   const [activeScreen, setActiveScreen] = useState(null);
   const [toast, setToast] = useState(null);
+  const [selectedTransaction, setSelectedTransaction] = useState(null);
 
   useEffect(() => {
     let active = true;
@@ -94,10 +97,29 @@ export const MfsApp = () => {
     await logout();
     setSession(null);
     setActiveScreen(null);
+    setSelectedTransaction(null);
   };
 
-  const handleActionClick = (id) =>
+  const handleTransactionReset = async () => {
+    setAccount(await resetDemoData());
+    setSelectedTransaction(null);
+    notify("success", "Demo data reset.");
+  };
+
+  const handleViewAll = () => {
+    setSelectedTransaction(null);
+    setActiveScreen("transactions");
+  };
+
+  const handleActionClick = (id) => {
+    setSelectedTransaction(null);
     setActiveScreen((current) => (current === id ? null : id));
+  };
+
+  const handleHome = () => {
+    setSelectedTransaction(null);
+    setActiveScreen(null);
+  };
 
   const handlers = {
     addMoney: (payload) => runAction(() => addMoney(payload), "Money added successfully."),
@@ -114,9 +136,13 @@ export const MfsApp = () => {
   return (
     <>
       {session ? (
-        <div className="text-center sm:py-10">
+        <div className="text-center sm:py-4">
           <PhoneShell>
-            <DashboardHeader balance={account.balance} onLogout={handleLogout} />
+            <DashboardHeader
+              balance={account.balance}
+              onHome={handleHome}
+              onLogout={handleLogout}
+            />
 
             <div className="rounded-bl-2xl rounded-br-2xl bg-white p-4 sm:p-6">
               {activeScreen === null && (
@@ -145,15 +171,17 @@ export const MfsApp = () => {
             </div>
 
             {activeScreen === "transactions" ? (
-              <TransactionsScreen transactions={account.transactions} />
+              <TransactionsScreen transactions={account.transactions} onReset={handleTransactionReset} />
             ) : ActiveScreen ? (
               <ActiveScreen onSubmit={handlers[activeScreen]} />
             ) : (
               <LatestPayments
                 transactions={account.transactions}
-                onViewAll={() => setActiveScreen("transactions")}
+                onViewAll={handleViewAll}
+                onSelect={setSelectedTransaction}
               />
             )}
+            {selectedTransaction && activeScreen === null && <TransactionDetail transaction={selectedTransaction} onClose={() => setSelectedTransaction(null)} className="mx-4 mb-4" />}
           </PhoneShell>
         </div>
       ) : (

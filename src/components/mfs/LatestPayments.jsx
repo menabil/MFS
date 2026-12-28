@@ -3,7 +3,7 @@ import { formatTransactionTime } from "@/lib/utils";
 
 const VISIBLE_COUNT = 4;
 
-export const LatestPayments = ({ transactions = [], onViewAll }) => {
+export const LatestPayments = ({ transactions = [], onViewAll, onSelect }) => {
   const latest = transactions.slice(0, VISIBLE_COUNT);
 
   return (
@@ -33,6 +33,7 @@ export const LatestPayments = ({ transactions = [], onViewAll }) => {
             time={formatTransactionTime(item.timestamp)}
             amount={item.amount}
             direction={item.direction}
+            onClick={() => onSelect?.(item)}
           />
         ))
       )}

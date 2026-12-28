@@ -1,11 +1,11 @@
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 
-export const TransactionItem = ({ title, time, amount, direction = "out" }) => {
+export const TransactionItem = ({ title, time, amount, direction = "out", onClick, selected = false }) => {
   const isIncoming = direction === "in";
 
   return (
-    <div className="mb-3.5 rounded-xl border border-ink/10 bg-white px-4 py-3">
+    <button type="button" onClick={onClick} className={cn("mb-3.5 block w-full rounded-xl border border-ink/10 bg-white px-4 py-3 text-left", onClick && "cursor-pointer hover:border-brand/40", selected && "border-brand")}>
       <div className="flex items-center justify-between gap-3">
         <div className="flex min-w-0">
           <Image src="/images/dwallet.png" alt="" width={46} height={46} />
@@ -22,10 +22,10 @@ export const TransactionItem = ({ title, time, amount, direction = "out" }) => {
               isIncoming ? "text-emerald-600" : "text-red-500",
             )}
           >
-            {isIncoming ? "+" : "-"}${amount}
+            {isIncoming ? "+" : "-"}৳{amount.toLocaleString("en-BD", { maximumFractionDigits: 2 })}
           </span>
         )}
       </div>
-    </div>
+    </button>
   );
 };

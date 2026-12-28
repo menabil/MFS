@@ -10,6 +10,13 @@ export function cn(...inputs) {
   return twMerge(clsx(inputs));
 }
 
+/** Formats a numeric amount as Bangladeshi taka. */
+export function formatCurrency(amount) {
+  const value = Number(amount);
+  if (!Number.isFinite(value)) return "৳0";
+  return `৳${new Intl.NumberFormat("en-BD", { maximumFractionDigits: 2 }).format(value)}`;
+}
+
 /**
  * Formats an ISO timestamp into a short, human readable label.
  * @param {string} timestamp

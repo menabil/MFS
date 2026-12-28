@@ -11,10 +11,13 @@ export const PayBillScreen = ({ onSubmit }) => {
   const [accountNumber, setAccountNumber] = useState("");
   const [amount, setAmount] = useState("");
   const [pin, setPin] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    const success = await onSubmit({ biller, accountNumber, amount, pin });
+    setLoading(true);
+    let success;
+    try { success = await onSubmit({ biller, accountNumber, amount, pin }); } finally { setLoading(false); }
     if (success) {
       setBiller("");
       setAccountNumber("");
@@ -32,6 +35,7 @@ export const PayBillScreen = ({ onSubmit }) => {
             value={biller}
             onChange={(event) => setBiller(event.target.value)}
             className={fieldSelectClass}
+            required
           >
             <option value="" disabled className="text-black">
               Select biller
@@ -52,6 +56,7 @@ export const PayBillScreen = ({ onSubmit }) => {
             onChange={(event) => setAccountNumber(event.target.value)}
             className={fieldInputClass}
             placeholder="Enter account number"
+            required
           />
         </Field>
 
@@ -62,7 +67,8 @@ export const PayBillScreen = ({ onSubmit }) => {
             value={amount}
             onChange={(event) => setAmount(event.target.value)}
             className={fieldInputClass}
-            placeholder="Add Amount to pay"
+            placeholder="Enter amount to pay"
+            min="0.01" step="any" required
           />
         </Field>
 
@@ -70,15 +76,19 @@ export const PayBillScreen = ({ onSubmit }) => {
           <input
             id="billpin"
             type="password"
+            inputMode="numeric"
+            pattern="[0-9]{4}"
+            maxLength={4}
             value={pin}
             onChange={(event) => setPin(event.target.value)}
             className={fieldInputClass}
             placeholder="Enter 4 digit pin number"
+            required
           />
         </Field>
 
-        <Button className="mb-2 mt-5" type="submit">
-          Pay Now
+        <Button className="mb-2 mt-5" type="submit" disabled={loading}>
+          {loading ? "Processing…" : "Pay Now"}
         </Button>
       </form>
     </ScreenContainer>

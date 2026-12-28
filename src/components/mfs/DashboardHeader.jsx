@@ -1,44 +1,59 @@
+"use client";
+import { useState } from "react";
 import Image from "next/image";
 import { StatusBar } from "@/components/mfs/StatusBar";
 
-export const DashboardHeader = ({ balance, onLogout }) => {
+export const DashboardHeader = ({ balance, onHome, onLogout }) => {
+  const [hidden, setHidden] = useState(false);
+  const formattedBalance = new Intl.NumberFormat("en-BD", { maximumFractionDigits: 2 }).format(balance);
   return (
-    <div className="border-b-2 border-ink/10 bg-white p-5 sm:p-6">
+    <div className="sticky top-0 z-[1] border-b-2 border-ink/10 bg-white p-5 sm:p-6">
       <StatusBar />
-      <div className="mt-5 flex flex-wrap items-start justify-between gap-3 text-black">
-        <div className="flex">
-          <Image src="/images/group.png" alt="" width={51} height={48} />
-          <div className="pl-2">
+      <div className="mt-5 flex flex-nowrap items-center justify-between gap-3 text-black">
+        <div className="flex min-w-0 items-center">
+          <button
+            type="button"
+            onClick={onHome}
+            aria-label="Go to home"
+            className="shrink-0 cursor-pointer"
+          >
+            <Image src="/images/group.png" alt="" width={51} height={48} />
+          </button>
+          <div className="flex min-w-0 flex-col items-start pl-2 text-start">
             <h3 className="text-start text-[18px] font-bold">
-              $<span>{balance}</span>
+              ৳<span>{hidden ? "••••••" : formattedBalance}</span>
+              <button type="button" aria-label={hidden ? "Show balance" : "Hide balance"} onClick={() => setHidden((value) => !value)} className="ml-2 cursor-pointer text-ink/50">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="inline size-5 align-middle" aria-hidden="true">
+                  {hidden ? <><path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 002.8 2.8"/><path d="M9.9 5.2A11 11 0 0112 5c5 0 8.3 4.1 9.5 7-.4 1-1.2 2.1-2.3 3.1"/><path d="M6.2 6.2C4.4 7.4 3.2 9.2 2.5 12c.8 2 3.9 7 9.5 7 1.3 0 2.5-.3 3.5-.8"/></> : <><path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7z"/><circle cx="12" cy="12" r="2.5"/></>}
+                </svg>
+              </button>
             </h3>
             <p className="text-ink/50">Available Balance</p>
           </div>
         </div>
 
-        <div className="ml-auto">
-          <button
-            type="button"
-            onClick={onLogout}
-            className="cursor-pointer rounded-2xl border-2 border-ink/10 px-4 py-2 text-[14px] text-ink/50"
+        <button
+          type="button"
+          onClick={onLogout}
+          aria-label="Log out"
+          title="Log out"
+          className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-ink/10 text-ink/60 transition-colors hover:bg-surface hover:text-ink"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+            className="size-4"
           >
-            Log Out&nbsp;
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-              className="inline size-3.5 align-[-2px] text-[#666768]"
-            >
-              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-              <polyline points="16 17 21 12 16 7" />
-              <line x1="21" x2="9" y1="12" y2="12" />
-            </svg>
-          </button>
-        </div>
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" x2="9" y1="12" y2="12" />
+          </svg>
+        </button>
       </div>
     </div>
   );

@@ -30,6 +30,8 @@ const createDefaultState = () => ({
   usedCoupons: [],
 });
 
+export const CASH_OUT_FEE_RATE = 0.015;
+
 const readState = () => {
   if (!canUseStorage()) return createDefaultState();
 
@@ -68,13 +70,14 @@ const assertPin = (pin) => {
   if (pin !== DEMO_PIN) throw new Error("Incorrect PIN. Please try again.");
 };
 
-const createTransaction = ({ type, title, counterparty, amount, direction }) => ({
+const createTransaction = ({ type, title, counterparty, amount, direction, fee = 0 }) => ({
   id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
   type,
   title,
   counterparty,
   amount,
   direction,
+  fee,
   timestamp: new Date().toISOString(),
 });
 
@@ -102,13 +105,14 @@ export const getSession = async () => {
 
 /** Signs the user in and persists the session. */
 export const login = async ({ phone, pin }) => {
-  if (!phone) throw new Error("Please enter your mobile number.");
+  const normalizedPhone = String(phone ?? "").trim();
+  if (!normalizedPhone) throw new Error("Please enter your mobile number.");
   if (!pin) throw new Error("Please enter your PIN.");
-  if (phone !== DEMO_PHONE || pin !== DEMO_PIN) {
+  if (!/^\d{4}$/.test(normalizedPhone) || !/^\d{4}$/.test(String(pin)) || normalizedPhone !== DEMO_PHONE || pin !== DEMO_PIN) {
     throw new Error("Wrong mobile number or PIN.");
   }
 
-  const session = { phone, loggedInAt: new Date().toISOString() };
+  const session = { phone: normalizedPhone, loggedInAt: new Date().toISOString() };
   if (canUseStorage()) {
     window.localStorage.setItem(SESSION_KEY, JSON.stringify(session));
   }
@@ -121,10 +125,17 @@ export const logout = async () => {
   return true;
 };
 
+export const resetDemoData = async () => {
+  const state = createDefaultState();
+  writeState(state);
+  return state;
+};
+
 export const addMoney = async ({ bank, accountNumber, amount, pin }) => {
   const state = readState();
+  const normalizedAccountNumber = String(accountNumber ?? "").trim();
   if (!bank) throw new Error("Please select a bank.");
-  if (!accountNumber) throw new Error("Please enter the bank account number.");
+  if (!normalizedAccountNumber) throw new Error("Please enter the bank account number.");
   assertPin(pin);
 
   const value = normalizeAmount(amount);
@@ -135,7 +146,7 @@ export const addMoney = async ({ bank, accountNumber, amount, pin }) => {
     transaction: createTransaction({
       type: "addMoney",
       title: "Add Money",
-      counterparty: `${bank} • ${accountNumber}`,
+      counterparty: `${bank} • ${normalizedAccountNumber}`,
       amount: value,
       direction: "in",
     }),
@@ -144,29 +155,33 @@ export const addMoney = async ({ bank, accountNumber, amount, pin }) => {
 
 export const cashOut = async ({ agentNumber, amount, pin }) => {
   const state = readState();
-  if (!agentNumber) throw new Error("Please enter the agent number.");
+  const normalizedAgentNumber = String(agentNumber ?? "").trim();
+  if (!normalizedAgentNumber) throw new Error("Please enter the agent number.");
   assertPin(pin);
 
   const value = normalizeAmount(amount);
-  if (value > state.balance) throw new Error("Insufficient balance for this cash out.");
+  const fee = Number((value * CASH_OUT_FEE_RATE).toFixed(2));
+  if (value + fee > state.balance) throw new Error("Insufficient balance for this cash out, including the 1.5% fee.");
 
   return commit({
     state,
-    amount: value,
+    amount: value + fee,
     direction: "out",
     transaction: createTransaction({
       type: "cashOut",
       title: "Cash Out",
-      counterparty: agentNumber,
+      counterparty: normalizedAgentNumber,
       amount: value,
       direction: "out",
+      fee,
     }),
   });
 };
 
 export const transfer = async ({ accountNumber, amount, pin }) => {
   const state = readState();
-  if (!accountNumber) throw new Error("Please enter the receiver account number.");
+  const normalizedAccountNumber = String(accountNumber ?? "").trim();
+  if (!normalizedAccountNumber) throw new Error("Please enter the receiver account number.");
   assertPin(pin);
 
   const value = normalizeAmount(amount);
@@ -179,7 +194,7 @@ export const transfer = async ({ accountNumber, amount, pin }) => {
     transaction: createTransaction({
       type: "transfer",
       title: "Transfer Money",
-      counterparty: accountNumber,
+      counterparty: normalizedAccountNumber,
       amount: value,
       direction: "out",
     }),
@@ -188,8 +203,9 @@ export const transfer = async ({ accountNumber, amount, pin }) => {
 
 export const payBill = async ({ biller, accountNumber, amount, pin }) => {
   const state = readState();
+  const normalizedAccountNumber = String(accountNumber ?? "").trim();
   if (!biller) throw new Error("Please select a biller.");
-  if (!accountNumber) throw new Error("Please enter the biller account number.");
+  if (!normalizedAccountNumber) throw new Error("Please enter the biller account number.");
   assertPin(pin);
 
   const value = normalizeAmount(amount);
@@ -202,7 +218,7 @@ export const payBill = async ({ biller, accountNumber, amount, pin }) => {
     transaction: createTransaction({
       type: "payBill",
       title: "Pay Bill",
-      counterparty: `${biller} • ${accountNumber}`,
+      counterparty: `${biller} • ${normalizedAccountNumber}`,
       amount: value,
       direction: "out",
     }),

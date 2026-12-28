@@ -9,18 +9,20 @@ import { fieldInputClass } from "@/components/ui/Field";
 export const LoginScreen = ({ onSubmit }) => {
   const [phone, setPhone] = useState("");
   const [pin, setPin] = useState("");
+  const [showPin, setShowPin] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    const success = await onSubmit({ phone, pin });
-    if (success) {
-      setPhone("");
-      setPin("");
-    }
+    setLoading(true);
+    try {
+      const success = await onSubmit({ phone: phone.trim(), pin });
+      if (success) { setPhone(""); setPin(""); }
+    } finally { setLoading(false); }
   };
 
   return (
-    <div className="text-center sm:py-10">
+    <div className="text-center sm:py-4">
       <PhoneShell innerClassName="flex flex-col items-center justify-center px-4 py-6">
         <Image
           src="/images/logo.png"
@@ -45,10 +47,13 @@ export const LoginScreen = ({ onSubmit }) => {
             id="phnNum"
             type="tel"
             inputMode="numeric"
+            pattern="[0-9]{4}"
+            maxLength={4}
             value={phone}
             onChange={(event) => setPhone(event.target.value)}
             className={fieldInputClass}
             placeholder="Enter your number "
+            required
           />
 
           <label
@@ -59,15 +64,23 @@ export const LoginScreen = ({ onSubmit }) => {
           </label>
           <input
             id="pasSw"
-            type="password"
+            type={showPin ? "text" : "password"}
+            inputMode="numeric"
+            pattern="[0-9]{4}"
+            maxLength={4}
             value={pin}
             onChange={(event) => setPin(event.target.value)}
             className={fieldInputClass}
             placeholder="Enter 4 Digit Pin"
+            required
           />
 
-          <Button className="mt-7" type="submit">
-            Login
+          <div className="flex items-center justify-end pt-2 text-sm text-ink/60">
+            <button type="button" onClick={() => setShowPin((value) => !value)} className="cursor-pointer">{showPin ? "Hide PIN" : "Show PIN"}</button>
+          </div>
+
+          <Button className="mt-7" type="submit" disabled={loading}>
+            {loading ? "Logging in…" : "Login"}
           </Button>
         </form>
       </PhoneShell>

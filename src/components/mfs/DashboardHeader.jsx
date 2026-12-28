@@ -16,7 +16,7 @@ export const DashboardHeader = ({ balance, onLogout }) => {
           </div>
         </div>
 
-        <div>
+        <div className="ml-auto">
           <button
             type="button"
             onClick={onLogout}

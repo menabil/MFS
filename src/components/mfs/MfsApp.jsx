@@ -90,7 +90,7 @@ export const MfsApp = () => {
   const ActiveScreen = activeScreen ? SCREENS[activeScreen] : null;
 
   return (
-    <div className="text-center sm:mt-10">
+    <div className="text-center sm:py-10">
       <PhoneShell>
         <DashboardHeader balance={balance} onLogout={handleLogout} />
 

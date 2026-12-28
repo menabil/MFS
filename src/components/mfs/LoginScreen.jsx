@@ -17,14 +17,15 @@ export const LoginScreen = ({ onLogin }) => {
   };
 
   return (
-    <div className="text-center sm:mt-10">
-      <PhoneShell innerClassName="flex flex-col items-center justify-center px-4 py-6 sm:grid sm:place-content-center sm:p-0">
+    <div className="text-center sm:py-10">
+      <PhoneShell innerClassName="flex flex-col items-center justify-center px-4 py-6">
         <Image
           src="/images/logo.png"
           alt="Payooo Logo"
           width={316}
           height={141}
           priority
+          className="mx-auto"
         />
 
         <div className="w-full max-w-[400px] rounded-3xl bg-white p-5 sm:w-[400px]">

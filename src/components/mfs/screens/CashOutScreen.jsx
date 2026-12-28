@@ -10,16 +10,19 @@ export const CashOutScreen = ({ onSubmit }) => {
   const [amount, setAmount] = useState("");
   const [pin, setPin] = useState("");
 
-  const handleSubmit = () => {
-    onSubmit({ agentNumber, amount, pin });
-    setAgentNumber("");
-    setAmount("");
-    setPin("");
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    const success = await onSubmit({ agentNumber, amount, pin });
+    if (success) {
+      setAgentNumber("");
+      setAmount("");
+      setPin("");
+    }
   };
 
   return (
     <ScreenContainer title="Cash Out">
-      <div className="rounded-3xl bg-white p-4 sm:p-5">
+      <form onSubmit={handleSubmit} className="rounded-3xl bg-white p-4 sm:p-5">
         <Field label="Agent Number" id="agentNum">
           <input
             id="agentNum"
@@ -53,10 +56,10 @@ export const CashOutScreen = ({ onSubmit }) => {
           />
         </Field>
 
-        <Button className="mb-2 mt-7" onClick={handleSubmit}>
+        <Button className="mb-2 mt-7" type="submit">
           Withdraw Money
         </Button>
-      </div>
+      </form>
     </ScreenContainer>
   );
 };

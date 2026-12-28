@@ -6,7 +6,7 @@ export const PhoneShell = ({ children, innerClassName = "" }) => {
       <div className="z-[1] col-start-1 row-start-1 mt-[3%] hidden h-[3.7%] w-[28%] rounded-[17px] bg-black sm:block" />
       <div
         className={cn(
-          "col-start-1 row-start-1 min-h-dvh w-full overflow-hidden bg-surface text-white sm:h-full sm:min-h-0 sm:rounded-[54px] sm:supports-[corner-shape:superellipse(1.87)]:rounded-[101px] sm:supports-[corner-shape:superellipse(1.87)]:[corner-shape:superellipse(1.87)]",
+          "col-start-1 row-start-1 min-h-dvh w-full overflow-hidden bg-surface text-white sm:h-full sm:min-h-0 sm:overflow-y-auto sm:rounded-[54px] sm:supports-[corner-shape:superellipse(1.87)]:rounded-[101px] sm:supports-[corner-shape:superellipse(1.87)]:[corner-shape:superellipse(1.87)] sm:[scrollbar-width:none] sm:[&::-webkit-scrollbar]:hidden",
           innerClassName,
         )}
       >

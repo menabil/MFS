@@ -8,14 +8,15 @@ import { Field, fieldInputClass } from "@/components/ui/Field";
 export const BonusScreen = ({ onSubmit }) => {
   const [coupon, setCoupon] = useState("");
 
-  const handleSubmit = () => {
-    onSubmit({ coupon });
-    setCoupon("");
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    const success = await onSubmit({ coupon });
+    if (success) setCoupon("");
   };
 
   return (
     <ScreenContainer title="Get Bonus">
-      <div className="rounded-3xl bg-white p-4 sm:p-5">
+      <form onSubmit={handleSubmit} className="rounded-3xl bg-white p-4 sm:p-5">
         <Field label="Enter Bonus Coupon" id="cuponNum">
           <input
             id="cuponNum"
@@ -27,10 +28,10 @@ export const BonusScreen = ({ onSubmit }) => {
           />
         </Field>
 
-        <Button className="mb-2 mt-7" onClick={handleSubmit}>
+        <Button className="mb-2 mt-7" type="submit">
           Get Bonus
         </Button>
-      </div>
+      </form>
     </ScreenContainer>
   );
 };

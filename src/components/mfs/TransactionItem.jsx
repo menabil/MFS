@@ -1,28 +1,30 @@
 import Image from "next/image";
+import { cn } from "@/lib/utils";
 
-export const TransactionItem = ({ title, time }) => {
+export const TransactionItem = ({ title, time, amount, direction = "out" }) => {
+  const isIncoming = direction === "in";
+
   return (
     <div className="mb-3.5 rounded-xl border border-ink/10 bg-white px-4 py-3">
-      <div className="flex items-center justify-between">
-        <div className="flex">
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex min-w-0">
           <Image src="/images/dwallet.png" alt="" width={46} height={46} />
-          <div className="pl-3">
-            <h4 className="text-start font-semibold text-ink/70">{title}</h4>
-            <p className="text-ink/70">{time}</p>
+          <div className="min-w-0 pl-3">
+            <h4 className="truncate text-start font-semibold text-ink/70">{title}</h4>
+            <p className="truncate text-ink/70">{time}</p>
           </div>
         </div>
-        <div>
-          <svg
-            viewBox="0 0 24 24"
-            fill="currentColor"
-            aria-hidden="true"
-            className="size-6 shrink-0 cursor-pointer text-ink/70"
+
+        {typeof amount === "number" && (
+          <span
+            className={cn(
+              "shrink-0 text-[14px] font-semibold",
+              isIncoming ? "text-emerald-600" : "text-red-500",
+            )}
           >
-            <circle cx="12" cy="5" r="1.75" />
-            <circle cx="12" cy="12" r="1.75" />
-            <circle cx="12" cy="19" r="1.75" />
-          </svg>
-        </div>
+            {isIncoming ? "+" : "-"}${amount}
+          </span>
+        )}
       </div>
     </div>
   );

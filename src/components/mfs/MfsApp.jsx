@@ -1,24 +1,30 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { LoginScreen } from "@/components/mfs/LoginScreen";
 import { PhoneShell } from "@/components/mfs/PhoneShell";
 import { DashboardHeader } from "@/components/mfs/DashboardHeader";
 import { ActionCard } from "@/components/mfs/ActionCard";
 import { LatestPayments } from "@/components/mfs/LatestPayments";
+import { Toast } from "@/components/ui/Toast";
 import { AddMoneyScreen } from "@/components/mfs/screens/AddMoneyScreen";
 import { CashOutScreen } from "@/components/mfs/screens/CashOutScreen";
 import { TransferScreen } from "@/components/mfs/screens/TransferScreen";
 import { BonusScreen } from "@/components/mfs/screens/BonusScreen";
 import { PayBillScreen } from "@/components/mfs/screens/PayBillScreen";
 import { TransactionsScreen } from "@/components/mfs/screens/TransactionsScreen";
+import { ACTION_ITEMS, INITIAL_BALANCE } from "@/constants/mfs";
 import {
-  ACTION_ITEMS,
-  BONUS_AMOUNT,
-  DEMO_PHONE,
-  DEMO_PIN,
-  INITIAL_BALANCE,
-} from "@/constants/mfs";
+  addMoney,
+  cashOut,
+  getSession,
+  getState,
+  login,
+  logout,
+  payBill,
+  redeemBonus,
+  transfer,
+} from "@/lib/mfsService";
 
 const SCREENS = {
   addMoney: AddMoneyScreen,
@@ -26,106 +32,135 @@ const SCREENS = {
   transfer: TransferScreen,
   bonus: BonusScreen,
   payBill: PayBillScreen,
-  transactions: TransactionsScreen,
 };
 
-export const MfsApp = () => {
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [balance, setBalance] = useState(INITIAL_BALANCE);
-  const [activeScreen, setActiveScreen] = useState(null);
+const EMPTY_ACCOUNT = { balance: INITIAL_BALANCE, transactions: [], usedCoupons: [] };
 
-  const handleLogin = ({ phone, pin }) => {
-    if (phone === DEMO_PHONE && pin === DEMO_PIN) {
-      alert("Login Successful");
-      setIsLoggedIn(true);
-      setActiveScreen(null);
-    } else if (phone === "") {
-      alert("Please Give Phone Number");
-    } else if (pin === "") {
-      alert("Please Give Pin Number");
-    } else {
-      alert("Wrong Information");
+export const MfsApp = () => {
+  const [ready, setReady] = useState(false);
+  const [session, setSession] = useState(null);
+  const [account, setAccount] = useState(EMPTY_ACCOUNT);
+  const [activeScreen, setActiveScreen] = useState(null);
+  const [toast, setToast] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+
+    (async () => {
+      const [storedSession, storedState] = await Promise.all([getSession(), getState()]);
+      if (!active) return;
+      setSession(storedSession);
+      setAccount(storedState);
+      setReady(true);
+    })();
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!toast) return undefined;
+    const timer = setTimeout(() => setToast(null), 3000);
+    return () => clearTimeout(timer);
+  }, [toast]);
+
+  const notify = (type, message) => setToast({ id: Date.now(), type, message });
+
+  const runAction = async (action, successMessage) => {
+    try {
+      setAccount(await action());
+      notify("success", successMessage);
+      return true;
+    } catch (error) {
+      notify("error", error.message);
+      return false;
     }
   };
 
-  const handleLogout = () => {
-    setIsLoggedIn(false);
+  const handleLogin = async ({ phone, pin }) => {
+    try {
+      setSession(await login({ phone, pin }));
+      setActiveScreen(null);
+      notify("success", "Logged in successfully.");
+      return true;
+    } catch (error) {
+      notify("error", error.message);
+      return false;
+    }
+  };
+
+  const handleLogout = async () => {
+    await logout();
+    setSession(null);
     setActiveScreen(null);
   };
 
-  const verifyPin = (pin) => {
-    if (pin === DEMO_PIN) return true;
-    if (pin === "") {
-      alert("Please Give Pin Number");
-      return false;
-    }
-    alert("Wrong Information");
-    return false;
-  };
+  const handleActionClick = (id) =>
+    setActiveScreen((current) => (current === id ? null : id));
 
   const handlers = {
-    addMoney: ({ amount, pin }) => {
-      if (verifyPin(pin)) setBalance((value) => value + parseInt(amount));
-    },
-    cashOut: ({ amount, pin }) => {
-      if (verifyPin(pin)) setBalance((value) => value - parseInt(amount));
-    },
-    transfer: ({ amount, pin }) => {
-      if (verifyPin(pin)) setBalance((value) => value - parseInt(amount));
-    },
-    bonus: ({ coupon }) => {
-      if (coupon === DEMO_PIN) setBalance((value) => value + BONUS_AMOUNT);
-      else if (coupon === "") alert("Please Give Pin Number");
-      else alert("Wrong Information");
-    },
-    payBill: ({ amount, pin }) => {
-      if (verifyPin(pin)) setBalance((value) => value - parseInt(amount));
-    },
+    addMoney: (payload) => runAction(() => addMoney(payload), "Money added successfully."),
+    cashOut: (payload) => runAction(() => cashOut(payload), "Cash out successful."),
+    transfer: (payload) => runAction(() => transfer(payload), "Transfer successful."),
+    bonus: (payload) => runAction(() => redeemBonus(payload), "Bonus redeemed successfully."),
+    payBill: (payload) => runAction(() => payBill(payload), "Bill paid successfully."),
   };
 
-  if (!isLoggedIn) {
-    return <LoginScreen onLogin={handleLogin} />;
-  }
+  if (!ready) return null;
 
   const ActiveScreen = activeScreen ? SCREENS[activeScreen] : null;
 
   return (
-    <div className="text-center sm:py-10">
-      <PhoneShell>
-        <DashboardHeader balance={balance} onLogout={handleLogout} />
+    <>
+      {session ? (
+        <div className="text-center sm:py-10">
+          <PhoneShell>
+            <DashboardHeader balance={account.balance} onLogout={handleLogout} />
 
-        <div className="rounded-bl-2xl rounded-br-2xl bg-white p-4 sm:p-6">
-          {activeScreen === null && (
-            <div className="pb-6">
-              <h1 className="pb-3 text-start text-xl font-bold text-black sm:text-[24px]">
-                🔥 Welcome to Payooo!
-              </h1>
-              <p className="text-start text-[16px] leading-[26px] text-ink/50">
-                Enjoy easy and convenient financial services with us. <br />
-                Cashout charge is low and
-              </p>
+            <div className="rounded-bl-2xl rounded-br-2xl bg-white p-4 sm:p-6">
+              {activeScreen === null && (
+                <div className="pb-6">
+                  <h1 className="pb-3 text-start text-xl font-bold text-black sm:text-[24px]">
+                    🔥 Welcome to Payooo!
+                  </h1>
+                  <p className="text-start text-[16px] leading-[26px] text-ink/50">
+                    Enjoy easy and convenient financial services with us. <br />
+                    Cashout charge is low and transfers are instant.
+                  </p>
+                </div>
+              )}
+
+              <div className="flex flex-wrap justify-between gap-y-4">
+                {ACTION_ITEMS.map((item) => (
+                  <ActionCard
+                    key={item.id}
+                    icon={item.icon}
+                    label={item.label}
+                    active={activeScreen === item.id}
+                    onClick={() => handleActionClick(item.id)}
+                  />
+                ))}
+              </div>
             </div>
-          )}
 
-          <div className="flex flex-wrap justify-between gap-y-4">
-            {ACTION_ITEMS.map((item) => (
-              <ActionCard
-                key={item.id}
-                icon={item.icon}
-                label={item.label}
-                active={activeScreen === item.id}
-                onClick={() => setActiveScreen(item.id)}
+            {activeScreen === "transactions" ? (
+              <TransactionsScreen transactions={account.transactions} />
+            ) : ActiveScreen ? (
+              <ActiveScreen onSubmit={handlers[activeScreen]} />
+            ) : (
+              <LatestPayments
+                transactions={account.transactions}
+                onViewAll={() => setActiveScreen("transactions")}
               />
-            ))}
-          </div>
+            )}
+          </PhoneShell>
         </div>
+      ) : (
+        <LoginScreen onSubmit={handleLogin} />
+      )}
 
-        {ActiveScreen ? (
-          <ActiveScreen onSubmit={handlers[activeScreen]} />
-        ) : (
-          <LatestPayments />
-        )}
-      </PhoneShell>
-    </div>
+      <Toast toast={toast} onDismiss={() => setToast(null)} />
+    </>
   );
 };

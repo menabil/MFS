@@ -7,28 +7,38 @@ import { Field, fieldInputClass, fieldSelectClass } from "@/components/ui/Field"
 import { BANKS } from "@/constants/mfs";
 
 export const AddMoneyScreen = ({ onSubmit }) => {
+  const [bank, setBank] = useState("");
   const [accountNumber, setAccountNumber] = useState("");
   const [amount, setAmount] = useState("");
   const [pin, setPin] = useState("");
 
-  const handleSubmit = () => {
-    onSubmit({ accountNumber, amount, pin });
-    setAccountNumber("");
-    setAmount("");
-    setPin("");
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    const success = await onSubmit({ bank, accountNumber, amount, pin });
+    if (success) {
+      setBank("");
+      setAccountNumber("");
+      setAmount("");
+      setPin("");
+    }
   };
 
   return (
     <ScreenContainer title="Add Money" className="pt-3 sm:px-6 sm:pt-3">
-      <div className="rounded-3xl bg-white px-4 py-4 sm:px-6">
+      <form onSubmit={handleSubmit} className="rounded-3xl bg-white px-4 py-4 sm:px-6">
         <Field label="Select A Bank" id="bank">
-          <select id="bank" defaultValue="" className={fieldSelectClass}>
+          <select
+            id="bank"
+            value={bank}
+            onChange={(event) => setBank(event.target.value)}
+            className={fieldSelectClass}
+          >
             <option value="" disabled className="text-black">
               Select a Bank
             </option>
-            {BANKS.map((bank) => (
-              <option key={bank} value={bank}>
-                {bank}
+            {BANKS.map((item) => (
+              <option key={item} value={item}>
+                {item}
               </option>
             ))}
           </select>
@@ -52,7 +62,7 @@ export const AddMoneyScreen = ({ onSubmit }) => {
             value={amount}
             onChange={(event) => setAmount(event.target.value)}
             className={fieldInputClass}
-            placeholder="Add Amount to withdraw"
+            placeholder="Enter amount to add"
           />
         </Field>
 
@@ -67,10 +77,10 @@ export const AddMoneyScreen = ({ onSubmit }) => {
           />
         </Field>
 
-        <Button className="mb-2 mt-5" onClick={handleSubmit}>
+        <Button className="mb-2 mt-5" type="submit">
           Add Money
         </Button>
-      </div>
+      </form>
     </ScreenContainer>
   );
 };

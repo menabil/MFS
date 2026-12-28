@@ -6,14 +6,17 @@ import { PhoneShell } from "@/components/mfs/PhoneShell";
 import { Button } from "@/components/ui/Button";
 import { fieldInputClass } from "@/components/ui/Field";
 
-export const LoginScreen = ({ onLogin }) => {
+export const LoginScreen = ({ onSubmit }) => {
   const [phone, setPhone] = useState("");
   const [pin, setPin] = useState("");
 
-  const handleSubmit = () => {
-    onLogin({ phone, pin });
-    setPhone("");
-    setPin("");
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    const success = await onSubmit({ phone, pin });
+    if (success) {
+      setPhone("");
+      setPin("");
+    }
   };
 
   return (
@@ -28,7 +31,10 @@ export const LoginScreen = ({ onLogin }) => {
           className="mx-auto"
         />
 
-        <div className="w-full max-w-[400px] rounded-3xl bg-white p-5 sm:w-[400px]">
+        <form
+          onSubmit={handleSubmit}
+          className="w-full max-w-[400px] rounded-3xl bg-white p-5 sm:w-[400px]"
+        >
           <label
             className="inline-block w-full max-w-[340px] py-2 text-left font-semibold text-ink"
             htmlFor="phnNum"
@@ -37,7 +43,8 @@ export const LoginScreen = ({ onLogin }) => {
           </label>
           <input
             id="phnNum"
-            type="email"
+            type="tel"
+            inputMode="numeric"
             value={phone}
             onChange={(event) => setPhone(event.target.value)}
             className={fieldInputClass}
@@ -59,10 +66,10 @@ export const LoginScreen = ({ onLogin }) => {
             placeholder="Enter 4 Digit Pin"
           />
 
-          <Button className="mt-7" onClick={handleSubmit}>
+          <Button className="mt-7" type="submit">
             Login
           </Button>
-        </div>
+        </form>
       </PhoneShell>
     </div>
   );

@@ -4,31 +4,41 @@ import { useState } from "react";
 import { ScreenContainer } from "@/components/mfs/ScreenContainer";
 import { Button } from "@/components/ui/Button";
 import { Field, fieldInputClass, fieldSelectClass } from "@/components/ui/Field";
-import { BANKS } from "@/constants/mfs";
+import { BILLERS } from "@/constants/mfs";
 
 export const PayBillScreen = ({ onSubmit }) => {
+  const [biller, setBiller] = useState("");
   const [accountNumber, setAccountNumber] = useState("");
   const [amount, setAmount] = useState("");
   const [pin, setPin] = useState("");
 
-  const handleSubmit = () => {
-    onSubmit({ accountNumber, amount, pin });
-    setAccountNumber("");
-    setAmount("");
-    setPin("");
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    const success = await onSubmit({ biller, accountNumber, amount, pin });
+    if (success) {
+      setBiller("");
+      setAccountNumber("");
+      setAmount("");
+      setPin("");
+    }
   };
 
   return (
     <ScreenContainer title="Pay Bill" className="pt-3 sm:px-6 sm:pt-3">
-      <div className="rounded-3xl bg-white px-4 py-4 sm:px-6">
+      <form onSubmit={handleSubmit} className="rounded-3xl bg-white px-4 py-4 sm:px-6">
         <Field label="Select To Pay" id="billBank">
-          <select id="billBank" defaultValue="" className={fieldSelectClass}>
+          <select
+            id="billBank"
+            value={biller}
+            onChange={(event) => setBiller(event.target.value)}
+            className={fieldSelectClass}
+          >
             <option value="" disabled className="text-black">
-              Select back
+              Select biller
             </option>
-            {BANKS.map((bank) => (
-              <option key={bank} value={bank}>
-                {bank}
+            {BILLERS.map((item) => (
+              <option key={item} value={item}>
+                {item}
               </option>
             ))}
           </select>
@@ -67,10 +77,10 @@ export const PayBillScreen = ({ onSubmit }) => {
           />
         </Field>
 
-        <Button className="mb-2 mt-5" onClick={handleSubmit}>
+        <Button className="mb-2 mt-5" type="submit">
           Pay Now
         </Button>
-      </div>
+      </form>
     </ScreenContainer>
   );
 };

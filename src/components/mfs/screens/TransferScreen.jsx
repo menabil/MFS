@@ -10,16 +10,19 @@ export const TransferScreen = ({ onSubmit }) => {
   const [amount, setAmount] = useState("");
   const [pin, setPin] = useState("");
 
-  const handleSubmit = () => {
-    onSubmit({ accountNumber, amount, pin });
-    setAccountNumber("");
-    setAmount("");
-    setPin("");
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    const success = await onSubmit({ accountNumber, amount, pin });
+    if (success) {
+      setAccountNumber("");
+      setAmount("");
+      setPin("");
+    }
   };
 
   return (
     <ScreenContainer title="Transfer Money">
-      <div className="rounded-3xl bg-white p-4 sm:p-5">
+      <form onSubmit={handleSubmit} className="rounded-3xl bg-white p-4 sm:p-5">
         <Field label="User Account Number" id="tAgentNum">
           <input
             id="tAgentNum"
@@ -53,10 +56,10 @@ export const TransferScreen = ({ onSubmit }) => {
           />
         </Field>
 
-        <Button className="mb-2 mt-7" onClick={handleSubmit}>
+        <Button className="mb-2 mt-7" type="submit">
           Send Now
         </Button>
-      </div>
+      </form>
     </ScreenContainer>
   );
 };

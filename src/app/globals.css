@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  --font-desi: "Outfit", sans-serif;
+  --font-desi: var(--font-outfit), "Outfit", ui-sans-serif, system-ui, sans-serif;
 
   /* Brand palette */
   --color-brand: #0874f2;
